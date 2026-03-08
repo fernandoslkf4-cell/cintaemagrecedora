@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinta Magnetica Emagrecedora com Display Digital</title>
+
+  <style>
+    :root{
+      --bg:#f6f3ee;
+      --white:#ffffff;
+      --surface:#fbf9f5;
+      --text:#1d1d1b;
+      --muted:#6f6a63;
+      --gold:#d7a24a;
+      --gold-dark:#b67c23;
+      --dark:#111111;
+      --line:#ebe5db;
+      --shadow:0 24px 60px rgba(0,0,0,0.08);
+      --shadow-soft:0 14px 35px rgba(0,0,0,0.06);
+      --radius:28px;
+      --radius-md:20px;
+      --success-bg:#f3fbf5;
+      --success-border:#bfe4c8;
+      --success-text:#1f6a36;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(215,162,74,0.12), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(215,162,74,0.08), transparent 24%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      max-width:1180px;
+      margin:0 auto;
+      padding:22px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+      padding:14px 18px;
+      background:rgba(255,255,255,0.8);
+      border:1px solid var(--line);
+      border-radius:999px;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-soft);
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      letter-spacing:.03em;
+      color:var(--dark);
+    }
+
+    .brand-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+      box-shadow:0 0 0 6px rgba(215,162,74,0.12);
+    }
+
+    .topbar-right{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .mini-pill{
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+      background:var(--white);
+      border:1px solid var(--line);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:42px;
+      align-items:center;
+      background:linear-gradient(135deg, rgba(255,255,255,0.98), rgba(251,249,245,0.96));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:54px;
+      box-shadow:var(--shadow);
+      margin-top:20px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      right:-110px;
+      top:-110px;
+      width:300px;
+      height:300px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(215,162,74,0.18), transparent 68%);
+      pointer-events:none;
+    }
+
+    .badge{
+      display:inline-block;
+      background:#fff7e8;
+      color:var(--gold-dark);
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:18px;
+      border:1px solid #f1dfb8;
+    }
+
+    .hero h1{
+      font-size:48px;
+      line-height:1.06;
+      margin-bottom:18px;
+      color:var(--dark);
+      letter-spacing:-.03em;
+    }
+
+    .hero h1 span{
+      color:var(--gold-dark);
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:17px;
+      margin-bottom:22px;
+      max-width:560px;
+    }
+
+    .benefits{
+      list-style:none;
+      margin-bottom:26px;
+    }
+
+    .benefits li{
+      margin-bottom:10px;
+      padding-left:28px;
+      position:relative;
+      font-size:15px;
+      color:var(--text);
+    }
+
+    .benefits li::before{
+      content:"✓";
+      position:absolute;
+      left:0;
+      top:0;
+      color:var(--gold-dark);
+      font-weight:800;
+    }
+
+    .price-box{
+      background:#fffaf0;
+      border:1px solid #efdfbc;
+      border-radius:22px;
+      padding:18px 22px;
+      margin-bottom:18px;
+      display:inline-block;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
+    }
+
+    .price-label{
+      font-size:12px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.1em;
+      margin-bottom:4px;
+      font-weight:700;
+    }
+
+    .price{
+      font-size:40px;
+      font-weight:800;
+      color:var(--gold-dark);
+      letter-spacing:-.02em;
+    }
+
+    .payment-delivery{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      background:var(--success-bg);
+      border:2px solid var(--success-border);
+      color:var(--success-text);
+      padding:18px 20px;
+      border-radius:22px;
+      margin:10px 0 22px;
+      box-shadow:0 12px 26px rgba(31,106,54,0.08);
+    }
+
+    .payment-delivery-icon{
+      min-width:52px;
+      height:52px;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:26px;
+      background:#ffffff;
+      border:1px solid rgba(31,106,54,0.12);
+    }
+
+    .payment-delivery strong{
+      display:block;
+      font-size:18px;
+      line-height:1.2;
+      margin-bottom:3px;
+    }
+
+    .payment-delivery span{
+      display:block;
+      font-size:14px;
+      line-height:1.45;
+    }
+
+    .buttons{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+      color:white;
+      padding:17px 30px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:15px;
+      box-shadow:0 14px 30px rgba(183,125,24,0.22);
+      letter-spacing:.03em;
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-1px);
+      box-shadow:0 16px 34px rgba(183,125,24,0.28);
+    }
+
+    .btn-secondary{
+      background:#f7f5f1;
+      color:var(--dark);
+      padding:17px 30px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:15px;
+      border:1px solid var(--line);
+    }
+
+    .hero-image{
+      background:linear-gradient(180deg,#ffffff,#f8f6f2);
+      border-radius:28px;
+      padding:34px;
+      border:1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-image img{
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,0.10));
+    }
+
+    .section{
+      margin-top:30px;
+      background:var(--white);
+      border-radius:var(--radius);
+      padding:42px;
+      box-shadow:var(--shadow-soft);
+      border:1px solid var(--line);
+    }
+
+    .section h2{
+      font-size:32px;
+      margin-bottom:16px;
+      color:var(--dark);
+      text-align:center;
+      letter-spacing:-.02em;
+    }
+
+    .section-sub{
+      text-align:center;
+      color:var(--muted);
+      max-width:760px;
+      margin:0 auto 30px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .card{
+      background:linear-gradient(180deg,#ffffff,#fcfaf7);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:24px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.03);
+    }
+
+    .card-icon{
+      width:56px;
+      height:56px;
+      border-radius:16px;
+      background:#fff5df;
+      border:1px solid #f1dfb8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      margin-bottom:14px;
+    }
+
+    .card h3{
+      font-size:20px;
+      margin-bottom:10px;
+      color:var(--dark);
+    }
+
+    .card p{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .delivery-banner{
+      margin-top:24px;
+      background:linear-gradient(135deg,#1f6a36,#2b8847);
+      color:#fff;
+      border-radius:24px;
+      padding:24px 26px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+      box-shadow:0 18px 34px rgba(31,106,54,0.18);
+    }
+
+    .delivery-banner h3{
+      font-size:28px;
+      line-height:1.05;
+      margin-bottom:6px;
+      letter-spacing:-.02em;
+    }
+
+    .delivery-banner p{
+      color:rgba(255,255,255,0.88);
+      margin:0;
+      max-width:700px;
+    }
+
+    .delivery-chip{
+      background:#ffffff;
+      color:#1f6a36;
+      padding:14px 18px;
+      border-radius:18px;
+      font-weight:800;
+      font-size:15px;
+      white-space:nowrap;
+      box-shadow:0 10px 22px rgba(0,0,0,0.12);
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:26px;
+      margin-top:20px;
+    }
+
+    .box{
+      background:linear-gradient(180deg,#ffffff,#fcfaf7);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:26px;
+    }
+
+    .box h3{
+      margin-bottom:16px;
+      font-size:22px;
+      color:var(--dark);
+    }
+
+    .steps{
+      list-style:none;
+    }
+
+    .steps li{
+      display:flex;
+      gap:12px;
+      margin-bottom:15px;
+      align-items:flex-start;
+    }
+
+    .step-number{
+      min-width:36px;
+      height:36px;
+      border-radius:12px;
+      background:#fff5df;
+      color:var(--gold-dark);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      border:1px solid #f1dfb8;
+    }
+
+    .box p, .box li{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .feature-lines p{
+      padding:10px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .feature-lines p:last-child{
+      border-bottom:none;
+    }
+
+    .faq-item{
+      border-top:1px solid var(--line);
+      padding:18px 0;
+    }
+
+    .faq-item:first-child{
+      border-top:none;
+    }
+
+    .faq-item h3{
+      font-size:18px;
+      margin-bottom:8px;
+      color:var(--dark);
+    }
+
+    .faq-item p{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .cta-final{
+      text-align:center;
+      background:linear-gradient(135deg,#fff9ee,#fff);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cta-final::before{
+      content:"";
+      position:absolute;
+      inset:auto auto -100px -100px;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(215,162,74,0.12), transparent 68%);
+      pointer-events:none;
+    }
+
+    .cta-final .price{
+      margin:10px 0 12px;
+    }
+
+    .cta-payment{
+      margin:18px auto 0;
+      max-width:540px;
+      background:var(--success-bg);
+      border:2px solid var(--success-border);
+      color:var(--success-text);
+      padding:18px 20px;
+      border-radius:22px;
+      font-size:18px;
+      font-weight:800;
+      box-shadow:0 14px 28px rgba(31,106,54,0.08);
+    }
+
+    .footer-note{
+      margin-top:18px;
+      font-size:12px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    @media (max-width:900px){
+      .hero,
+      .cards,
+      .two-col{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding:30px 24px;
+      }
+
+      .hero h1{
+        font-size:36px;
+      }
+
+      .section{
+        padding:30px 22px;
+      }
+
+      .delivery-banner{
+        align-items:flex-start;
+      }
+    }
+
+    @media (max-width:520px){
+      .container{
+        padding:14px;
+      }
+
+      .hero h1{
+        font-size:30px;
+      }
+
+      .buttons{
+        flex-direction:column;
+      }
+
+      .btn-primary,
+      .btn-secondary{
+        text-align:center;
+        width:100%;
+      }
+
+      .payment-delivery{
+        align-items:flex-start;
+      }
+
+      .delivery-banner h3{
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>Cinta Magnetica Emagrecedora</div>
+      </div>
+      <div class="topbar-right">
+        <div class="mini-pill">Design elegante</div>
+        <div class="mini-pill">Conforto em casa</div>
+        <div class="mini-pill">Pagamento facilitado</div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="badge">Tecnologia para seu bem-estar</div>
+        <h1>
+          Cinta Emagrecedora com <span>Display Digital</span>
+        </h1>
+        <p>
+          Uma solução prática, sofisticada e moderna para sua rotina de autocuidado.
+          Ajuste os níveis diretamente no painel digital e aproveite sessões
+          confortáveis no dia a dia.
+        </p>
+
+        <ul class="benefits">
+          <li>Design premium com acabamento elegante</li>
+          <li>Display digital fácil de usar</li>
+          <li>Cinta ajustável e confortável</li>
+          <li>Ideal para uso em casa com praticidade</li>
+        </ul>
+
+        <div class="price-box">
+          <div class="price-label">Oferta especial</div>
+          <div class="price">R$ 219,90</div>
+        </div>
+
+        <div class="payment-delivery">
+          <div class="payment-delivery-icon">🚚</div>
+          <div>
+            <strong>PAGUE SÓ NA ENTREGA</strong>
+            <span>Receba o produto primeiro e finalize o pagamento no momento da entrega.</span>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <a href="https://entrega.logzz.com.br/pay/memzow84g/igfny-1-cinto-magnetico-21990" class="btn-primary">COMPRAR AGORA</a>
+          <a href="#detalhes" class="btn-secondary">VER DETALHES</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="data:image/jpeg;base64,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" alt="Cinta massageadora com display digital"> 
+        
+      </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="section" id="detalhes">
+      <h2>Por que escolher este produto?</h2>
+      <p class="section-sub">
+        Feito para quem valoriza conforto, praticidade e um visual sofisticado
+        para complementar a rotina de bem-estar.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Uso prático</h3>
+          <p>
+            Ajuste rapidamente as funções no display e comece sua sessão em poucos instantes.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🖤</div>
+          <h3>Design premium</h3>
+          <p>
+            Acabamento elegante e visual sofisticado que transmite tecnologia e qualidade.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <h3>Conforto em casa</h3>
+          <p>
+            Ideal para encaixar na rotina sem complicação, no seu próprio ambiente.
+          </p>
+        </div>
+      </div>
+
+    <!-- COMO USAR / DIFERENCIAIS -->
+    <section class="section">
+      <h2>Como usar</h2>
+      <div class="two-col">
+        <div class="box">
+          <h3>Passo a passo simples</h3>
+          <ul class="steps">
+            <li>
+              <div class="step-number">1</div>
+              <div>Posicione a cinta na região desejada e ajuste para ficar confortável.</div>
+            </li>
+            <li>
+              <div class="step-number">2</div>
+              <div>Ligue o painel e escolha o modo e a intensidade ideal para você.</div>
+            </li>
+            <li>
+              <div class="step-number">3</div>
+              <div>Use por alguns minutos e incorpore à sua rotina com regularidade.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="box feature-lines">
+          <h3>Diferenciais do modelo</h3>
+          <p>• Painel central digital</p>
+          <p>• Ajuste intuitivo</p>
+          <p>• Formato ergonômico</p>
+          <p>• Visual discreto e moderno</p>
+          <p>• Ideal para quem busca conforto e praticidade</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <h2>Perguntas frequentes</h2>
+
+      <div class="faq-item">
+        <h3>É fácil de usar?</h3>
+        <p>
+          Sim. O display digital facilita bastante o ajuste das funções e a operação do produto.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Posso usar em casa?</h3>
+        <p>
+          Sim. O produto foi pensado justamente para oferecer praticidade no uso doméstico.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Serve para qualquer pessoa?</h3>
+        <p>
+          Em caso de condições específicas de saúde, gravidez ou uso de dispositivos implantados,
+          consulte um profissional antes de usar.
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section cta-final">
+      <h2>Garanta agora a sua cinta emagrecedora</h2>
+      <p class="section-sub">
+        Leve mais praticidade, conforto e tecnologia para sua rotina de autocuidado.
+      </p>
+
+      <div class="price">R$ 219,90</div>
+
+      <div class="buttons" style="justify-content:center;">
+        <a href="https://entrega.logzz.com.br/pay/memzow84g/igfny-1-cinto-magnetico-21990" class="btn-primary">QUERO COMPRAR</a>
+      </div>
+
+      <div class="cta-payment">
+        🚚 PAGUE SÓ NA ENTREGA
+      </div>
+
+      <div class="footer-note">
+        Produto voltado para bem-estar e uso pessoal.
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
